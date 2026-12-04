@@ -835,6 +835,10 @@ img {
     font-size: 34px;
   }
 
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
   .cta-band img {
     aspect-ratio: 16 / 10;
   }
