@@ -34,9 +34,4 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-  const el = document.getElementById('formLoadedAt');
-  if (el) el.value = Date.now();
-});
-
-document.getElementById('formLoadedAt').value = Date.now();
+    document.getElementById('formLoadedAt').value = Date.now();

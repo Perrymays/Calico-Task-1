@@ -3,7 +3,7 @@ const express = require('express');
 const { sendToSupport } = require('./support');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -16,9 +16,9 @@ app.post('/contact', (req, res) => {
   const elapsedMs = Date.now() - formLoadedAt;
 
   // Drop bots — return the same success response real users get
-  if (honeypot || (formLoadedAt && elapsedMs < 3000)) {
-    return res.json({ ok: true });
-  }
+  if (honeypot || !formLoadedAt || elapsedMs < 3000) {
+  return res.json({ ok: true });
+}
 
   // Normal validation
   const name = (req.body.name || '').trim();
