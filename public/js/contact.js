@@ -33,3 +33,10 @@ form.addEventListener('submit', async (event) => {
     button.disabled = false;
   }
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('formLoadedAt');
+  if (el) el.value = Date.now();
+});
+
+document.getElementById('formLoadedAt').value = Date.now();

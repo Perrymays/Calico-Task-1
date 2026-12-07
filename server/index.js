@@ -3,13 +3,24 @@ const express = require('express');
 const { sendToSupport } = require('./support');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.post('/contact', (req, res) => {
+  // Honeypot + timing checks (run these first)
+  const honeypot = (req.body.website || '').trim();
+  const formLoadedAt = Number(req.body.formLoadedAt);
+  const elapsedMs = Date.now() - formLoadedAt;
+
+  // Drop bots — return the same success response real users get
+  if (honeypot || (formLoadedAt && elapsedMs < 3000)) {
+    return res.json({ ok: true });
+  }
+
+  // Normal validation
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
@@ -18,6 +29,7 @@ app.post('/contact', (req, res) => {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
 
+  // Only real submissions reach here
   sendToSupport({ name, email, message });
   res.json({ ok: true });
 });

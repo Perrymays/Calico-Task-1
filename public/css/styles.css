@@ -143,6 +143,17 @@ img {
   background: rgba(255, 255, 255, 0.1);
 }
 
+/* Honeypot — moves the spam trap off-screen */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  height: 0;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Header */
 
 .site-header {
@@ -533,4 +544,16 @@ img {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 36px 32px;
-  display:
+  display: flex;
+  flex-direction: column;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  height: 0;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
